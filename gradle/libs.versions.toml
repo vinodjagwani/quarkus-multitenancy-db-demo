@@ -1,0 +1,18 @@
+# Version catalog (matches the WMS core convention in CLAUDE.md)
+[versions]
+quarkus = "3.38.0"
+multitenancy = "0.1.0"
+
+[libraries]
+quarkus-bom = { group = "io.quarkus.platform", name = "quarkus-bom", version.ref = "quarkus" }
+quarkus-rest-jackson = { group = "io.quarkus", name = "quarkus-rest-jackson" }
+quarkus-hibernate-orm-panache = { group = "io.quarkus", name = "quarkus-hibernate-orm-panache" }
+quarkus-jdbc-h2 = { group = "io.quarkus", name = "quarkus-jdbc-h2" }
+quarkus-jdbc-postgresql = { group = "io.quarkus", name = "quarkus-jdbc-postgresql" }
+multitenancy-http = { group = "io.quarkiverse.multitenancy", name = "quarkus-multitenancy-http", version.ref = "multitenancy" }
+multitenancy-orm = { group = "io.quarkiverse.multitenancy", name = "quarkus-multitenancy-orm", version.ref = "multitenancy" }
+quarkus-junit5 = { group = "io.quarkus", name = "quarkus-junit5" }
+rest-assured = { group = "io.rest-assured", name = "rest-assured" }
+
+[plugins]
+quarkus = { id = "io.quarkus", version.ref = "quarkus" }

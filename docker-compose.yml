@@ -1,0 +1,26 @@
+# Production variant: one PostgreSQL per tenant, matching the ports in the
+# quarkus-multitenancy ORM docs (__bootstrap + tenant1 on 5433, tenant2 on 5434).
+# Run:  docker compose up -d   then start the app with the -Dpostgres profile
+# (see application-postgres.properties / the README).
+services:
+  pg-5433:
+    image: postgres:16
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_USER: user1
+      POSTGRES_PASSWORD: pass1
+      POSTGRES_DB: postgres
+    volumes:
+      - ./init-scripts/init-5433.sql:/docker-entrypoint-initdb.d/init.sql:ro
+
+  pg-5434:
+    image: postgres:16
+    ports:
+      - "5434:5432"
+    environment:
+      POSTGRES_USER: user2
+      POSTGRES_PASSWORD: pass2
+      POSTGRES_DB: tenant2
+    volumes:
+      - ./init-scripts/init-5434.sql:/docker-entrypoint-initdb.d/init.sql:ro
